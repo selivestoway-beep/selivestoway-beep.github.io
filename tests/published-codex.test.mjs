@@ -6,9 +6,9 @@ import { Script } from "node:vm";
 const path=(p)=>new URL("../"+p,import.meta.url);
 const additions=JSON.parse(readFileSync(path("data/published-additions.json"),"utf8"));
 const html=readFileSync(path("index.html"),"utf8");
-test("published articles include Alister, Immora, Iden and the King of the Dead",()=>{
+test("published character articles and their portraits",()=>{
  assert.equal(additions.version,1);
- assert.deepEqual(Object.keys(additions.articles).sort(),["iden-bitardskii","immora","korol-mertvyh-i-ego-poddannye","pontifik-alister"]);
+ assert.deepEqual(Object.keys(additions.articles).sort(),["alaya-zvezda-i-ee-iskateli","gniyushchiy-i-drakonya-gnil","iden-bitardskii","immora","korol-mertvyh-i-ego-poddannye","pontifik-alister","tivildormin-vladyka-mnogih-cvetov"]);
  assert.equal(additions.articles["pontifik-alister"].title,"Понтифик Алистер");
  assert.equal(additions.articles.immora.title,"Иммора, Архангел Истины");
  assert.equal(additions.articles["iden-bitardskii"].title,"Иден Битардский");
@@ -16,6 +16,12 @@ test("published articles include Alister, Immora, Iden and the King of the Dead"
    assert.equal(a.kind,"character");
    assert.equal(a.category,"Персонажи");
    assert.ok(a.body.length>800);
+   if(["alaya-zvezda-i-ee-iskateli","gniyushchiy-i-drakonya-gnil","tivildormin-vladyka-mnogih-cvetov"].includes(slug)){
+     assert.equal(a.group,"Боги и великие силы");
+     assert.equal(a.image,"");
+     assert.match(a.body,/## Основная Информация/);
+     continue;
+   }
    if(slug==="korol-mertvyh-i-ego-poddannye"){
      assert.equal(a.image,"");
      assert.equal(a.group,"Боги и великие силы");
